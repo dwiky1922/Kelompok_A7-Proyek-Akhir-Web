@@ -1,0 +1,88 @@
+/* RESET */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background-color: #ffffff;
+}
+
+/* HEADER */
+.page-header {
+    background-color: #7b4a3a; /* COKLAT */
+    padding: 18px 0;
+}
+
+.site-title a {
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #f5e6dc;
+    text-decoration: none;
+}
+
+.site-subtitle {
+    color: #f0d5c9;
+    font-size: 13px;
+}
+
+.nav-menu a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+.btn-add {
+    background-color: #f0ad00;
+    color: #000;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.btn-login,
+.btn-logout {
+    border: 1px solid #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+/* HERO / SAMBUTAN */
+.hero-pti {
+    background: linear-gradient(135deg, #f5eee9, #ffffff);
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.hero-pti h1 {
+    font-family: 'Lobster', cursive;
+    font-size: 48px;
+    color: #7b4a3a;
+}
+
+.hero-pti p {
+    max-width: 800px;
+    margin: 20px auto;
+    color: #444;
+    font-size: 16px;
+}
+
+/* SECTION TITLE */
+.section-title {
+    font-family: 'Lobster', cursive;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* CAROUSEL */
+.carousel-caption {
+    background: rgba(0,0,0,0.55);
+    border-radius: 8px;
+}
+
+/* FOOTER */
+.site-footer {
+    background-color: #1e1e1e;
+    color: #ccc;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+}

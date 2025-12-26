@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Pendidikan Teknik Informatika (PTI) | FKIP UMS</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lobster&subset=latin,latin-ext" rel="stylesheet">
+
+    <!-- CUSTOM CSS -->
+    <link rel="stylesheet" href="{% static 'css/blog.css' %}">
+</head>
+
+<body>
+
+<!-- HEADER / NAVBAR -->
+<header class="page-header">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap">
+        <div>
+            <h1 class="site-title">
+                <a href="{% url 'home' %}">Pendidikan Teknik Informatika (PTI)</a>
+            </h1>
+            <small class="site-subtitle">
+                FKIP • Universitas Muhammadiyah Surakarta
+            </small>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'post_list' %}">Berita</a>
+
+            {% if user.is_authenticated %}
+                <a class="btn-add" href="{% url 'post_new' %}">+ Berita</a>
+                <a class="btn-logout" href="{% url 'logout' %}">Logout</a>
+            {% else %}
+                <a class="btn-login" href="{% url 'login' %}">Login</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<!-- CONTENT -->
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    © 2026 • Program Studi Pendidikan Teknik Informatika (PTI) – FKIP UMS
+</footer>
+
+<!-- BOOTSTRAP JS (WAJIB UNTUK CAROUSEL) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+
+<!-- HERO / SELAMAT DATANG -->
+<section class="hero-pti">
+    <h1>Selamat Datang</h1>
+    <p>
+        Website resmi Program Studi Pendidikan Teknik Informatika FKIP Universitas
+        Muhammadiyah Surakarta. Kami berkomitmen mencetak pendidik dan profesional
+        teknologi informasi yang unggul, inovatif, dan berlandaskan nilai-nilai Islam.
+    </p>
+</section>
+
+<div class="container mt-5">
+
+<!-- BERITA UNGGULAN -->
+<section class="mb-5">
+    <h3 class="section-title">Berita Unggulan</h3>
+
+    {% if featured_posts %}
+    <div id="featuredCarousel" class="carousel slide" data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+            {% for post in featured_posts %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                <img src="{{ post.header_image.url }}"
+                     class="d-block w-100"
+                     style="height:300px; object-fit:cover;">
+
+                <div class="carousel-caption">
+                    <h5>{{ post.title }}</h5>
+                    <a href="{% url 'post_detail' pk=post.pk %}"
+                       class="btn btn-warning btn-sm">
+                        Baca Selengkapnya
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <button class="carousel-control-prev" type="button"
+                data-bs-target="#featuredCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button"
+                data-bs-target="#featuredCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+    {% else %}
+        <p>Belum ada berita unggulan.</p>
+    {% endif %}
+</section>
+
+<!-- AKSES CEPAT -->
+<section class="mb-5">
+    <h3 class="section-title">Akses Cepat</h3>
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h5>Berita & Artikel</h5>
+                <p>Informasi kegiatan dan berita terbaru Program Studi PTI.</p>
+                <a href="{% url 'post_list' %}" class="btn btn-primary btn-sm">
+                    Lihat Berita
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-3">
+                <h5>Profil Program Studi</h5>
+                <p>Visi, misi, dan arah pengembangan Program Studi PTI.</p>
+                <a href="{% url 'about' %}" class="btn btn-outline-primary btn-sm">
+                    Tentang PTI
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</div>
+{% endblock %}
